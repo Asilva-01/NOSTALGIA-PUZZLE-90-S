@@ -626,3 +626,45 @@ a {
     transition: none !important;
   }
 }
+
+/* Paywall opcional (só aparece quando o produto passa `paywall`). */
+.level-card.premium,
+.phase-cell.premium {
+  border-style: dashed;
+}
+
+.level-card.premium img,
+.phase-cell.premium img {
+  filter: grayscale(0.7);
+}
+
+.premium-badge {
+  font-weight: 800;
+}
+
+.paywall-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paywall ul {
+  padding-left: 1.2rem;
+}
+
+.paywall-notice {
+  border-radius: 0.7rem;
+  border: 2px solid var(--line);
+  padding: 0.6rem 0.8rem;
+  font-weight: 700;
+}
+
+.paywall-notice.error {
+  border-color: #d94848;
+}
+
+.paywall-notice.success {
+  border-color: #2fa86a;
+}

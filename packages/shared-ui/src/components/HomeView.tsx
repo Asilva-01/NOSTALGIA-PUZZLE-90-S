@@ -10,6 +10,7 @@ import {
   type SavedSession,
 } from '@puzzle-universe/puzzle-engine';
 import { formatElapsed } from '@puzzle-universe/shared-utils';
+import type { PaywallState } from '../paywall.ts';
 import type { ProductConfig } from '../types.ts';
 
 type Props = {
@@ -24,6 +25,10 @@ type Props = {
   onSurprise: () => void;
   onPlayPhase: (phase: PhaseDefinition) => void;
   onPractice: (count: PieceCount) => void;
+  /** Só existe quando o produto tem compra única (Nostalgia no Android). */
+  premiumLocked?: (phase: PhaseDefinition) => boolean;
+  paywallState?: PaywallState | null;
+  onOpenPaywall?: () => void;
 };
 
 function puzzleById(config: ProductConfig, id: string): CatalogEntry | undefined {
@@ -49,7 +54,11 @@ export function HomeView({
   onSurprise,
   onPlayPhase,
   onPractice,
+  premiumLocked,
+  paywallState,
+  onOpenPaywall,
 }: Props) {
+  const isPremium = (phase: PhaseDefinition) => premiumLocked?.(phase) ?? false;
   const featured = config.catalog.puzzles[0];
   const featuredThumb = featured ? config.assetUrl(featured.image.thumbnail) : '';
   const featuredMedium = featured ? config.assetUrl(featured.image.srcMedium) : '';
@@ -98,6 +107,20 @@ export function HomeView({
           Surpreenda-me
         </button>
       </div>
+      {onOpenPaywall && paywallState ? (
+        <section className="panel paywall-banner">
+          {paywallState.unlocked ? (
+            <p>Versão completa ativa: todas as fases liberadas.</p>
+          ) : (
+            <>
+              <p>Fases grátis liberadas. As demais fazem parte da versão completa (compra única).</p>
+              <button className="btn primary" type="button" onClick={onOpenPaywall}>
+                {paywallState.price ? `Versão completa · ${paywallState.price}` : 'Versão completa'}
+              </button>
+            </>
+          )}
+        </section>
+      ) : null}
       {featured ? (
         <section className="panel">
           <h2>{featured.name}</h2>
@@ -141,16 +164,17 @@ export function HomeView({
             const phase = phases[index];
             if (!phase) return null;
             const unlocked = isUnlocked(progress, phase.id);
+            const premium = unlocked && isPremium(phase);
             const stars = progress.stars[phase.id] ?? 0;
             const thumb = config.assetUrl(puzzle.image.thumbnail);
             return (
               <li key={puzzle.id}>
                 <button
                   type="button"
-                  className={`level-card${unlocked ? '' : ' locked'}`}
+                  className={`level-card${unlocked ? '' : ' locked'}${premium ? ' premium' : ''}`}
                   disabled={!unlocked}
-                  onClick={() => onPlayPhase(phase)}
-                  aria-label={`Fase ${phase.number}: ${puzzle.name}${unlocked ? '' : ', bloqueada'}`}
+                  onClick={() => (premium && onOpenPaywall ? onOpenPaywall() : onPlayPhase(phase))}
+                  aria-label={`Fase ${phase.number}: ${puzzle.name}${unlocked ? '' : ', bloqueada'}${premium ? ', versão completa' : ''}`}
                 >
                   <img src={thumb} alt="" width={320} height={240} loading="lazy" />
                   <span className="level-card-meta">
@@ -159,6 +183,7 @@ export function HomeView({
                       Fase {phase.number} · {puzzle.collection}
                     </small>
                     {stars ? <small>{'★'.repeat(stars)}</small> : null}
+                    {premium ? <small className="premium-badge">🔒 Versão completa</small> : null}
                   </span>
                 </button>
               </li>
@@ -179,6 +204,7 @@ export function HomeView({
                 .filter((phase) => phase.number >= band.from && phase.number <= band.to)
                 .map((phase) => {
                   const unlocked = isUnlocked(progress, phase.id);
+                  const premium = unlocked && isPremium(phase);
                   const stars = progress.stars[phase.id] ?? 0;
                   const puzzle = puzzleById(config, phase.puzzleId);
                   const thumb = puzzle ? config.assetUrl(puzzle.image.thumbnail) : '';
@@ -186,13 +212,13 @@ export function HomeView({
                     <button
                       key={phase.id}
                       type="button"
-                      className={`phase-cell with-art${unlocked ? '' : ' locked'}${stars ? ' done' : ''}`}
+                      className={`phase-cell with-art${unlocked ? '' : ' locked'}${stars ? ' done' : ''}${premium ? ' premium' : ''}`}
                       disabled={!unlocked}
-                      onClick={() => onPlayPhase(phase)}
-                      aria-label={`Fase ${phase.number}, ${puzzle?.name ?? phase.puzzleId}, ${phase.pieceCount} peças${unlocked ? '' : ', bloqueada'}`}
+                      onClick={() => (premium && onOpenPaywall ? onOpenPaywall() : onPlayPhase(phase))}
+                      aria-label={`Fase ${phase.number}, ${puzzle?.name ?? phase.puzzleId}, ${phase.pieceCount} peças${unlocked ? '' : ', bloqueada'}${premium ? ', versão completa' : ''}`}
                     >
                       {thumb ? <img src={thumb} alt="" width={320} height={240} loading="lazy" /> : null}
-                      <span className="phase-num">{unlocked ? phase.number : '•'}</span>
+                      <span className="phase-num">{unlocked ? (premium ? `🔒${phase.number}` : phase.number) : '•'}</span>
                       {stars ? <small>{'★'.repeat(stars)}</small> : null}
                     </button>
                   );
