@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nostalgia Puzzle 90\'s</string>
+    <string name="title_activity_main">Nostalgia Puzzle 90\'s</string>
+    <string name="package_name">io.github.asilva01.nostalgiapuzzle</string>
+    <string name="custom_url_scheme">io.github.asilva01.nostalgiapuzzle</string>
+</resources>
