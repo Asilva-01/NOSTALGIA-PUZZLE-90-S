@@ -20,6 +20,7 @@
     "@puzzle-universe/puzzle-engine": "*",
     "@puzzle-universe/shared-ui": "*",
     "@puzzle-universe/shared-utils": "*",
+    "cordova-plugin-purchase": "^13.20.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
