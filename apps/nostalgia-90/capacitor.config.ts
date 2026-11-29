@@ -1,14 +1,20 @@
+import type { CapacitorConfig } from '@capacitor/cli';
+
 /**
- * Estrutura pronta para Capacitor (Android).
- * Nesta entrega o projeto nativo NÃO é gerado.
- * Depois: npm i @capacitor/core @capacitor/cli @capacitor/android
- * e `npx cap add android` dentro deste app, com webDir = dist.
+ * Capacitor (Android) do Nostalgia Puzzle 90's.
+ * O projeto nativo fica em apps/nostalgia-90/android (gerado com `npx cap add android`).
+ * Fluxo: `npm run android:sync -w @puzzle-universe/nostalgia-90` (build web + cap sync)
+ * e depois `npm run android:debug -w @puzzle-universe/nostalgia-90` (APK de debug).
+ * O Bible Puzzle tem config próprio e não é afetado.
  */
-const config = {
-  appId: 'com.puzzleuniverse.nostalgia90',
+const config: CapacitorConfig = {
+  appId: 'io.github.asilva01.nostalgiapuzzle',
   appName: "Nostalgia Puzzle 90's",
   webDir: 'dist',
-  bundledWebRuntime: false,
+  android: {
+    // Só debug local; assinatura de produção fica fora do repositório.
+    webContentsDebuggingEnabled: false,
+  },
 };
 
 export default config;
