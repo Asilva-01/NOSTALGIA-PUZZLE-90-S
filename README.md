@@ -40,7 +40,17 @@ O workflow `.github/workflows/pages.yml` publica o Nostalgia **somente via `work
 
 ## Capacitor
 
-Cada app tem `capacitor.config.ts`. O projeto Android **não** é gerado nesta entrega.
+Cada app tem `capacitor.config.ts`. Só o **Nostalgia** tem projeto Android gerado (`apps/nostalgia-90/android`, appId `io.github.asilva01.nostalgiapuzzle`); o Bible Puzzle continua só com o config.
+
+Requisitos para o Android: Node 22+ (exigido pelo Capacitor 8 CLI), JDK 21 e Android SDK (platform 36, build-tools 36) com `ANDROID_HOME` apontando para ele.
+
+```bash
+npm run android:sync -w @puzzle-universe/nostalgia-90          # build web + cap sync
+npm run android:debug -w @puzzle-universe/nostalgia-90         # APK de debug
+npm run android:bundle:debug -w @puzzle-universe/nostalgia-90  # AAB de debug
+```
+
+Saída: `apps/nostalgia-90/android/app/build/outputs/apk/debug/app-debug.apk` (e `bundle/debug/app-debug.aab`). Só assinatura de debug; nenhum keystore de produção entra no repositório.
 
 ## Documentação
 

@@ -32,4 +32,4 @@ IndexedDB v1, SW e aviso de atualização existem. Grupos e uso de prévia entra
 
 ## 10. Publicação web e Android
 
-Pages do Nostalgia está **manual** (`workflow_dispatch`). Bible: ver `docs/publicacao-bible-puzzle.md`. Capacitor: só o config; `cap add android` fica para esta etapa.
+Pages do Nostalgia está **manual** (`workflow_dispatch`). Bible: ver `docs/publicacao-bible-puzzle.md`. Capacitor: Nostalgia já tem o projeto Android (`apps/nostalgia-90/android`, build de debug); falta assinatura de release, Play Billing e publicação. Bible: só o config.
