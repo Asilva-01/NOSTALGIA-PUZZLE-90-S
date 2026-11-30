@@ -1,6 +1,7 @@
 import type { Catalog } from '@puzzle-universe/content-manager';
 import type { ProductConfig } from '@puzzle-universe/shared-ui';
 import catalogJson from '../../../assets/nostalgia/catalog.json';
+import { createNostalgiaAds } from './ads/index.ts';
 
 const catalog = catalogJson as Catalog;
 
@@ -23,4 +24,6 @@ export const product: ProductConfig = {
   tagline: 'Fliperama de esquina, neon na madrugada, peças com aba de verdade. Sem franquia. Só memória.',
   catalog,
   assetUrl: (relativePath) => urls[relativePath] ?? relativePath,
+  // Anúncios só no Android nativo; na web fica undefined (sem anúncio).
+  hooks: createNostalgiaAds(),
 };
