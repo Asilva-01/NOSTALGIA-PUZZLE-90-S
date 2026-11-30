@@ -51,9 +51,13 @@ function usePrivacyAvailable(privacy: PrivacyEntry | undefined): boolean {
 
 export function AppRoot({ config }: { config: ProductConfig }) {
   const persist = useMemo(() => new PersistStore(config.appId), [config.appId]);
+  const campaign = config.campaign;
   const phases = useMemo(
-    () => buildPhaseTable(config.catalog.puzzles.map((item) => item.id)),
-    [config.catalog.puzzles],
+    () =>
+      campaign
+        ? campaign.buildPhases(config.catalog.puzzles.map((item) => item.id))
+        : buildPhaseTable(config.catalog.puzzles.map((item) => item.id)),
+    [campaign, config.catalog.puzzles],
   );
   const [route, setRoute] = useState<Route>({ name: 'home' });
   const hooks = config.hooks;
@@ -106,9 +110,13 @@ export function AppRoot({ config }: { config: ProductConfig }) {
 
   useEffect(() => {
     if (!ready || bootedQuery.current) return;
-    const play = new URLSearchParams(window.location.search).get('play');
-    if (play !== '12' && play !== '24' && play !== '48') return;
-    const puzzle = config.catalog.puzzles[0];
+    const query = new URLSearchParams(window.location.search);
+    const play = query.get('play');
+    if (play !== '12' && play !== '24' && play !== '48' && play !== '64' && play !== '81' && play !== '100') return;
+    const wanted = query.get('puzzle');
+    const puzzle =
+      (wanted ? config.catalog.puzzles.find((item) => item.id === wanted) : undefined) ??
+      config.catalog.puzzles[0];
     if (!puzzle) return;
     bootedQuery.current = true;
     setRoute({
@@ -139,9 +147,18 @@ export function AppRoot({ config }: { config: ProductConfig }) {
         // Preserva a partida interrompida: não apaga; a nova vira a corrente após confirmação implícita de troca.
         // A anterior já está no IndexedDB até ser substituída — gravamos só ao iniciar de fato.
       }
-      setRoute({ name: 'play', target });
+      const fitted = campaign?.effectivePieceCount
+        ? {
+            ...target,
+            pieceCount: campaign.effectivePieceCount(target.pieceCount, {
+              width: window.innerWidth,
+              height: window.innerHeight,
+            }),
+          }
+        : target;
+      setRoute({ name: 'play', target: fitted });
     },
-    [saved],
+    [campaign, saved],
   );
 
   const onRandom = useCallback(async () => {
@@ -188,7 +205,7 @@ export function AppRoot({ config }: { config: ProductConfig }) {
       if (target.phaseId) {
         const phase = phases.find((item) => item.id === target.phaseId);
         if (!phase) return null;
-        const nextPhase = nextPlayablePhase(phase, phases);
+        const nextPhase = nextPlayablePhase(phase, phases, campaign?.playableCounts);
         if (!nextPhase) return null;
         return {
           puzzle: puzzleById(nextPhase.puzzleId),
@@ -206,7 +223,7 @@ export function AppRoot({ config }: { config: ProductConfig }) {
         seed: Date.now() % 1_000_000,
       };
     },
-    [phases, puzzleById],
+    [campaign, phases, puzzleById],
   );
 
   const onComplete = useCallback(

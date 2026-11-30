@@ -1,5 +1,6 @@
 import type { CatalogEntry } from '@puzzle-universe/content-manager';
 import {
+  bandsFromPhases,
   isUnlocked,
   PHASE_BANDS,
   practiceCounts,
@@ -134,14 +135,20 @@ export function HomeView({
       ) : null}
       <section className="panel">
         <h2>Níveis</h2>
-        <p>
-          As fases 1 a 10 usam 12 peças; as fases 11 a 25 usam 24 peças. Cada uma destas{' '}
-          {config.catalog.puzzles.length} artes originais é um desafio diferente. Depois a campanha reutiliza as artes
-          com mais peças.
-        </p>
+        {config.campaign ? (
+          <p>{config.campaign.levelsText}</p>
+        ) : (
+          <p>
+            As fases 1 a 10 usam 12 peças; as fases 11 a 25 usam 24 peças. Cada uma destas{' '}
+            {config.catalog.puzzles.length} artes originais é um desafio diferente. Depois a campanha reutiliza as artes
+            com mais peças.
+          </p>
+        )}
         <ul className="level-grid">
           {config.catalog.puzzles.map((puzzle, index) => {
-            const phase = phases[index];
+            const phase = config.campaign
+              ? phases.find((item) => item.puzzleId === puzzle.id)
+              : phases[index];
             if (!phase) return null;
             const unlocked = isUnlocked(progress, phase.id);
             const stars = progress.stars[phase.id] ?? 0;
@@ -171,8 +178,12 @@ export function HomeView({
       </section>
       <section className="panel">
         <h2>Campanha</h2>
-        <p>Tabela da especificação: 1–10 com 12 peças, depois 24, 48, 72, 96, 150 e 200. Dá para repetir fase já aberta.</p>
-        {PHASE_BANDS.map((band) => (
+        {config.campaign ? (
+          <p>{config.campaign.summary}</p>
+        ) : (
+          <p>Tabela da especificação: 1–10 com 12 peças, depois 24, 48, 72, 96, 150 e 200. Dá para repetir fase já aberta.</p>
+        )}
+        {(config.campaign ? bandsFromPhases(phases) : PHASE_BANDS).map((band) => (
           <details key={band.from} className="band" open={band.from === 1}>
             <summary>
               Fases {band.from}–{band.to} · {band.pieceCount} peças
