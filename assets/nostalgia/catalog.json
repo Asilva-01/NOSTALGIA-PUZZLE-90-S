@@ -692,6 +692,650 @@
         "height": 864,
         "hash": "b0b13a7d83795781f8996f1c60f7cc270c32a0904923a4f5df34f82d3a560486"
       }
+    },
+    {
+      "id": "realista-varzea",
+      "name": "Várzea anos 90",
+      "collection": "Retrô realista",
+      "description": "Fim de tarde no campo de terra: traves de madeira, caixa-d’água ao fundo, casas simples e a pelada correndo solta. Sem escudo de time, só poeira dourada.",
+      "recommendedLevel": 51,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 51
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-varzea.webp",
+        "srcMedium": "images/realista-varzea-800.webp",
+        "thumbnail": "images/realista-varzea-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "16daea3ca7dca06d11ecd07dc7d78a077dea972bc187c227399dedb509a4357a"
+      }
+    },
+    {
+      "id": "realista-quarto-videogame",
+      "name": "Quarto com videogame",
+      "collection": "Retrô realista",
+      "description": "TV de tubo ligada no quarto, console e cartuchos no tapete, beliche e pôsteres genéricos na parede. Sábado de manhã em versão fotográfica.",
+      "recommendedLevel": 52,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 52
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-quarto-videogame.webp",
+        "srcMedium": "images/realista-quarto-videogame-800.webp",
+        "thumbnail": "images/realista-quarto-videogame-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "7850c7c1cefb0fe94da569d1fe78411364b628ca98e2623bf49e94eb1d378597"
+      }
+    },
+    {
+      "id": "realista-esquina-padaria",
+      "name": "Esquina com padaria e fliperama",
+      "collection": "Retrô realista",
+      "description": "Balcão de padaria com doces na vitrine, neon de fliperama ao lado e um sedã quadradão estacionado. Esquina de bairro, nenhuma marca real.",
+      "recommendedLevel": 53,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 53
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-esquina-padaria.webp",
+        "srcMedium": "images/realista-esquina-padaria-800.webp",
+        "thumbnail": "images/realista-esquina-padaria-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "fda4ff5e349b706b2a75039119165331bae997eb913327cd13ef47a61f91cc03"
+      }
+    },
+    {
+      "id": "realista-vestiario",
+      "name": "Vestiário retrô",
+      "collection": "Retrô realista",
+      "description": "Camisas listradas no cabide, bolas de couro gastas, banco de madeira e azulejo antigo. O cheiro de vestiário de clube de bairro.",
+      "recommendedLevel": 54,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 54
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-vestiario.webp",
+        "srcMedium": "images/realista-vestiario-800.webp",
+        "thumbnail": "images/realista-vestiario-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "4c4f377eccb9c083c9f4f1890d47c12f6f5bd0516e62c7f83945e4c7e3de1669"
+      }
+    },
+    {
+      "id": "realista-arquibancada",
+      "name": "Arquibancada de estádio lotado",
+      "collection": "Retrô realista",
+      "description": "Bandeirinhas coloridas, torcida espremida no cimento e o jogo lá embaixo. Estádio inventado, sem escudo nem patrocinador.",
+      "recommendedLevel": 55,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 55
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-arquibancada.webp",
+        "srcMedium": "images/realista-arquibancada-800.webp",
+        "thumbnail": "images/realista-arquibancada-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "e39e35b526372de743d8f784e968e30748c6f7bf57df7489692557d2617f6d84"
+      }
+    },
+    {
+      "id": "realista-pelada-rua",
+      "name": "Pelada na rua",
+      "collection": "Retrô realista",
+      "description": "Rua de paralelepípedo, casinhas coloridas e a molecada disputando a bola entre os carros que não passam. Gol de chinelo, claro.",
+      "recommendedLevel": 56,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 56
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-pelada-rua.webp",
+        "srcMedium": "images/realista-pelada-rua-800.webp",
+        "thumbnail": "images/realista-pelada-rua-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "3602b1f34e0c0f44496c7fab7320fdd0866023c2000f8fefb5c9f8f072abe476"
+      }
+    },
+    {
+      "id": "realista-album-figurinhas",
+      "name": "Álbum de figurinhas genérico",
+      "collection": "Retrô realista",
+      "description": "Mesa da cozinha, álbum aberto, pacotinhos e a concentração de quem procura a figurinha que falta. Figurinhas inventadas, sem time nem jogador real.",
+      "recommendedLevel": 57,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 57
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-album-figurinhas.webp",
+        "srcMedium": "images/realista-album-figurinhas-800.webp",
+        "thumbnail": "images/realista-album-figurinhas-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "76e6e28a842c748b93bd245ff1a043b6dbdc83860b7361dadd239c176212031a"
+      }
+    },
+    {
+      "id": "realista-fliperama",
+      "name": "Fliperama por dentro",
+      "collection": "Retrô realista",
+      "description": "Fileira de gabinetes com telas acesas, piso xadrez, fichas no balcão e bicicletas encostadas. Jogos genéricos, nenhum personagem famoso.",
+      "recommendedLevel": 58,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 58
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-fliperama.webp",
+        "srcMedium": "images/realista-fliperama-800.webp",
+        "thumbnail": "images/realista-fliperama-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "72d3dd260c7b1184bcbdf284a74d7757c985172b06482893b896f4e842f0a3f1"
+      }
+    },
+    {
+      "id": "realista-locadora",
+      "name": "Locadora de vídeo",
+      "collection": "Retrô realista",
+      "description": "Prateleiras de fitas do chão ao teto, TV no balcão e a escolha do filme do fim de semana. Capas inventadas, sem título real.",
+      "recommendedLevel": 59,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 59
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-locadora.webp",
+        "srcMedium": "images/realista-locadora-800.webp",
+        "thumbnail": "images/realista-locadora-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "c5998e010b4f3cfad20c80f67b42fc7237b73449ca68f83a24718e01e8a13009"
+      }
+    },
+    {
+      "id": "realista-festa-junina",
+      "name": "Festa junina de rua",
+      "collection": "Retrô realista",
+      "description": "Bandeirinhas cruzando a rua, barracas iluminadas, fogueira e gente fantasiada de caipira. Noite de quentão e pescaria.",
+      "recommendedLevel": 60,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 60
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-festa-junina.webp",
+        "srcMedium": "images/realista-festa-junina-800.webp",
+        "thumbnail": "images/realista-festa-junina-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "8436f28e69405323c64d43fae7614e62d6a6ce849d9dc3dfc0613ef162c2f2cf"
+      }
+    },
+    {
+      "id": "realista-sala-tv",
+      "name": "Sala com TV de tubo e família",
+      "collection": "Retrô realista",
+      "description": "Família no sofá de tecido, TV de tubo com antena, estante de madeira e pipoca na mesinha. Programa inventado na tela.",
+      "recommendedLevel": 61,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 61
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-sala-tv.webp",
+        "srcMedium": "images/realista-sala-tv-800.webp",
+        "thumbnail": "images/realista-sala-tv-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "81c97615e27942085f8599b58d956af4a16ffbca916872e8dd11a43b6f3c4df3"
+      }
+    },
+    {
+      "id": "realista-cozinha-vo",
+      "name": "Cozinha de vó",
+      "collection": "Retrô realista",
+      "description": "Toalha xadrez, potes no armário, geladeira antiga e bolo saindo do forno. A vó mexendo a panela, o gato esperando a sobra.",
+      "recommendedLevel": 62,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 62
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-cozinha-vo.webp",
+        "srcMedium": "images/realista-cozinha-vo-800.webp",
+        "thumbnail": "images/realista-cozinha-vo-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "a56c4e575e22ba0030f7941374be85f2fbd50551ab4d419ee6fc56e0dd0aa3b6"
+      }
+    },
+    {
+      "id": "realista-praia",
+      "name": "Praia lotada anos 90",
+      "collection": "Retrô realista",
+      "description": "Guarda-sóis coloridos até o horizonte, frescobol, vendedor ambulante e o sol se pondo. Domingo de praia cheia, sem marca nos guarda-sóis.",
+      "recommendedLevel": 63,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 63
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-praia.webp",
+        "srcMedium": "images/realista-praia-800.webp",
+        "thumbnail": "images/realista-praia-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "ccbb6acdcaec6a768dcc7ec09946b2e13d9c5f0b5bbe03476a1415217a6d35c7"
+      }
+    },
+    {
+      "id": "realista-feira-livre",
+      "name": "Feira livre",
+      "collection": "Retrô realista",
+      "description": "Lonas listradas, caixotes de frutas e verduras, balança de feirante e o movimento da manhã. Pastel ao fundo, preço no papelão.",
+      "recommendedLevel": 64,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 64
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-feira-livre.webp",
+        "srcMedium": "images/realista-feira-livre-800.webp",
+        "thumbnail": "images/realista-feira-livre-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "57c975a8b8e46ec5dd36d8b251931bf1d4f3d529b240fab09bc592b92b558158"
+      }
+    },
+    {
+      "id": "realista-quintal-pipa",
+      "name": "Quintal com pipa e bolinha de gude",
+      "collection": "Retrô realista",
+      "description": "Terreiro de terra batida, varal de roupa, pipa no céu e a roda de bolinha de gude no chão. Tarde de férias sem pressa.",
+      "recommendedLevel": 65,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 65
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-quintal-pipa.webp",
+        "srcMedium": "images/realista-quintal-pipa-800.webp",
+        "thumbnail": "images/realista-quintal-pipa-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "6507949c4acc7d229540d67a1fa6d9c174e848b6db972ef27a74d7b219e7788f"
+      }
+    },
+    {
+      "id": "realista-sala-aula",
+      "name": "Escola / sala de aula anos 80",
+      "collection": "Retrô realista",
+      "description": "Carteiras de madeira, quadro-negro com giz, janelas basculantes e a professora corrigindo caderno. Escola pública de antigamente.",
+      "recommendedLevel": 66,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 66
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-sala-aula.webp",
+        "srcMedium": "images/realista-sala-aula-800.webp",
+        "thumbnail": "images/realista-sala-aula-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "e7f94d59286f41606560fe7214d1465057afefd07671a517e351190184830209"
+      }
+    },
+    {
+      "id": "realista-parque-noite",
+      "name": "Parque de diversões à noite",
+      "collection": "Retrô realista",
+      "description": "Carrossel iluminado, barracas de prenda, algodão-doce e a multidão sob as luzes. Parque itinerante inventado, sem marca.",
+      "recommendedLevel": 67,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 67
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-parque-noite.webp",
+        "srcMedium": "images/realista-parque-noite-800.webp",
+        "thumbnail": "images/realista-parque-noite-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "35bbe742c300ba56c5fe1bc36584e9e2a680f07883c9ebd14bc1e12009922475"
+      }
+    },
+    {
+      "id": "realista-ponto-onibus",
+      "name": "Ponto de ônibus",
+      "collection": "Retrô realista",
+      "description": "Abrigo de concreto com placa de ponto, gente esperando e o ônibus antigo chegando na avenida. Linha e empresa inventadas.",
+      "recommendedLevel": 68,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 68
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-ponto-onibus.webp",
+        "srcMedium": "images/realista-ponto-onibus-800.webp",
+        "thumbnail": "images/realista-ponto-onibus-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "dbc554e394f6724beee85c6020ff306ba1cd7f7ba91665fbc6bb4eeb3cc9adf6"
+      }
+    },
+    {
+      "id": "realista-pipoca-algodao",
+      "name": "Carrinho de pipoca e algodão-doce",
+      "collection": "Retrô realista",
+      "description": "Carrinho de pipoca na praça ao entardecer, algodão-doce colorido e crianças em volta. Pracinha com coreto e postes acesos.",
+      "recommendedLevel": 69,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 69
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-pipoca-algodao.webp",
+        "srcMedium": "images/realista-pipoca-algodao-800.webp",
+        "thumbnail": "images/realista-pipoca-algodao-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "c940ee42a4935eb694d484535444aae3210267bb8e33bbf487b76c53e98cdfd4"
+      }
+    },
+    {
+      "id": "realista-lanchonete",
+      "name": "Lanchonete com balcão",
+      "collection": "Retrô realista",
+      "description": "Banquetas giratórias, balcão de fórmica, chapa quente e TV no alto passando futebol. Cardápio de parede, nenhum logo de refrigerante.",
+      "recommendedLevel": 70,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 70
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-lanchonete.webp",
+        "srcMedium": "images/realista-lanchonete-800.webp",
+        "thumbnail": "images/realista-lanchonete-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "402d4b8e954326835cfa8e27b21ca8e856552f288be20a0798f10f781e85925b"
+      }
+    },
+    {
+      "id": "realista-mercadinho",
+      "name": "Mercadinho de bairro",
+      "collection": "Retrô realista",
+      "description": "Prateleiras de madeira lotadas, sacos de farinha, balança no balcão e o dono anotando fiado na caderneta. Embalagens genéricas.",
+      "recommendedLevel": 71,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 71
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-mercadinho.webp",
+        "srcMedium": "images/realista-mercadinho-800.webp",
+        "thumbnail": "images/realista-mercadinho-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "ed7ddf2efd58f89c0f2f9eea0ea80bad30a208149a11a871eabcf9c11827ab2d"
+      }
+    },
+    {
+      "id": "realista-toca-discos",
+      "name": "Quarto com toca-discos e vinis",
+      "collection": "Retrô realista",
+      "description": "Toca-discos na estante, pilhas de vinil, caixas de som e pôsteres sem artista real. Domingo de ouvir o lado B.",
+      "recommendedLevel": 72,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 72
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-toca-discos.webp",
+        "srcMedium": "images/realista-toca-discos-800.webp",
+        "thumbnail": "images/realista-toca-discos-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "b826e5ed4911ddd2b67e354614b23a3d78b74097270d2cc35fb4ff81934a2c03"
+      }
+    },
+    {
+      "id": "realista-cinema-bairro",
+      "name": "Cinema de bairro",
+      "collection": "Retrô realista",
+      "description": "Bilheteria iluminada, cartazes emoldurados, tapete vermelho e a pipoqueira no saguão. Filme inventado no letreiro.",
+      "recommendedLevel": 73,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 73
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-11-29",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/realista-cinema-bairro.webp",
+        "srcMedium": "images/realista-cinema-bairro-800.webp",
+        "thumbnail": "images/realista-cinema-bairro-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "5c62deda99b9a88ec2853c4e6bab321377723239dd682758207c0fd3f4eca0b0"
+      }
     }
   ]
 }
