@@ -1,4 +1,4 @@
-export const PIECE_COUNTS = [12, 24, 48, 72, 96, 150, 200] as const;
+export const PIECE_COUNTS = [12, 24, 48, 64, 72, 81, 96, 100, 150, 200] as const;
 export type PieceCount = (typeof PIECE_COUNTS)[number];
 
 export type Point = { x: number; y: number };

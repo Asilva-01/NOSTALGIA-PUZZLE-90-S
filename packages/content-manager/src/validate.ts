@@ -101,7 +101,7 @@ function validateEntry(
     issues.push({
       level: 'error',
       code: 'pieces',
-      message: 'defaultPieceCount fora da tabela (12, 24, 48, 72, 96, 150, 200)',
+      message: 'defaultPieceCount fora da tabela (12, 24, 48, 64, 72, 81, 96, 100, 150, 200)',
       puzzleId: id,
     });
   }

@@ -47,6 +47,46 @@ export function buildPhaseTable(puzzleIds: string[]): PhaseDefinition[] {
   return phases;
 }
 
+/** Trecho de campanha: uma contagem de peças aplicada a uma lista de puzzles, em ordem. */
+export type CampaignSegment = {
+  pieceCount: PieceCount;
+  puzzleIds: readonly string[];
+};
+
+/**
+ * Tabela de fases explícita (opcional, por produto). Fases numeradas a partir de 1,
+ * na ordem dos trechos. O padrão continua sendo `buildPhaseTable`.
+ */
+export function buildPhaseTableFromSegments(segments: readonly CampaignSegment[]): PhaseDefinition[] {
+  const phases: PhaseDefinition[] = [];
+  for (const segment of segments) {
+    for (const puzzleId of segment.puzzleIds) {
+      const number = phases.length + 1;
+      phases.push({ id: `phase-${number}`, number, pieceCount: segment.pieceCount, puzzleId });
+    }
+  }
+  if (phases.length === 0) {
+    throw new Error('Campanha vazia: não é possível montar a tabela de fases');
+  }
+  return phases;
+}
+
+/** Agrupa fases consecutivas com a mesma contagem (para exibir a campanha por faixas). */
+export function bandsFromPhases(
+  phases: readonly PhaseDefinition[],
+): Array<{ from: number; to: number; pieceCount: PieceCount }> {
+  const bands: Array<{ from: number; to: number; pieceCount: PieceCount }> = [];
+  for (const phase of phases) {
+    const last = bands[bands.length - 1];
+    if (last && last.pieceCount === phase.pieceCount && last.to === phase.number - 1) {
+      last.to = phase.number;
+    } else {
+      bands.push({ from: phase.number, to: phase.number, pieceCount: phase.pieceCount });
+    }
+  }
+  return bands;
+}
+
 export function isUnlocked(progress: ProgressState, phaseId: string): boolean {
   return progress.unlockedPhaseIds.includes(phaseId);
 }
@@ -128,10 +168,11 @@ export function practiceCounts(): PieceCount[] {
 export function nextPlayablePhase(
   current: PhaseDefinition,
   phases: readonly PhaseDefinition[],
+  playable: readonly PieceCount[] = PLAYABLE_COUNTS,
 ): PhaseDefinition | null {
   const next = phases.find((phase) => phase.number === current.number + 1);
   if (!next) return null;
-  if (!PLAYABLE_COUNTS.includes(next.pieceCount)) return null;
+  if (!playable.includes(next.pieceCount)) return null;
   return next;
 }
 
