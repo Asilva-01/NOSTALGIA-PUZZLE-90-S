@@ -12,6 +12,7 @@
     "android:bundle:debug": "npm run android:sync && cd android && ./gradlew bundleDebug"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@fontsource/bungee": "^5.2.7",
