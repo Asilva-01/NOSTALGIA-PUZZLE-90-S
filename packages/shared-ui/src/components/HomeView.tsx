@@ -24,6 +24,8 @@ type Props = {
   onSurprise: () => void;
   onPlayPhase: (phase: PhaseDefinition) => void;
   onPractice: (count: PieceCount) => void;
+  /** Só aparece quando o produto expõe opções de privacidade (anúncios no Android). */
+  onPrivacy?: () => void;
 };
 
 function puzzleById(config: ProductConfig, id: string): CatalogEntry | undefined {
@@ -49,6 +51,7 @@ export function HomeView({
   onSurprise,
   onPlayPhase,
   onPractice,
+  onPrivacy,
 }: Props) {
   const featured = config.catalog.puzzles[0];
   const featuredThumb = featured ? config.assetUrl(featured.image.thumbnail) : '';
@@ -240,6 +243,11 @@ export function HomeView({
           >
             Som {settings.soundEnabled ? 'ligado' : 'desligado'}
           </button>
+          {onPrivacy ? (
+            <button type="button" className="chip" onClick={onPrivacy}>
+              Privacidade
+            </button>
+          ) : null}
         </div>
       </section>
     </div>

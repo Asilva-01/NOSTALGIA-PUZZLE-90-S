@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { CatalogEntry } from '@puzzle-universe/content-manager';
 import {
   PersistStore,
@@ -22,6 +22,7 @@ import { CompleteView } from './components/CompleteView.tsx';
 import { HomeView } from './components/HomeView.tsx';
 import { PlayView } from './components/PlayView.tsx';
 import { UpdateBanner } from './components/UpdateBanner.tsx';
+import { runAfterBreak, type PrivacyEntry } from './hooks.ts';
 import { applyUpdate, registerPwa } from './pwa.ts';
 import type { PlayTarget, ProductConfig } from './types.ts';
 
@@ -37,6 +38,17 @@ type Route =
       next: PlayTarget | null;
     };
 
+const noopSubscribe = () => () => {};
+const alwaysFalse = () => false;
+
+/** Visibilidade da entrada "Privacidade"; false quando o produto não tem o gancho. */
+function usePrivacyAvailable(privacy: PrivacyEntry | undefined): boolean {
+  return useSyncExternalStore(
+    privacy ? (listener) => privacy.subscribe(listener) : noopSubscribe,
+    privacy ? () => privacy.isAvailable() : alwaysFalse,
+  );
+}
+
 export function AppRoot({ config }: { config: ProductConfig }) {
   const persist = useMemo(() => new PersistStore(config.appId), [config.appId]);
   const phases = useMemo(
@@ -44,6 +56,12 @@ export function AppRoot({ config }: { config: ProductConfig }) {
     [config.catalog.puzzles],
   );
   const [route, setRoute] = useState<Route>({ name: 'home' });
+  const hooks = config.hooks;
+  const privacyAvailable = usePrivacyAvailable(hooks?.privacy);
+
+  useEffect(() => {
+    hooks?.onRouteChange?.(route.name);
+  }, [hooks, route.name]);
   const [progress, setProgress] = useState<ProgressState>(() => emptyProgress(config.appId));
   const [settings, setSettings] = useState<AppSettings>({
     helpPreset: 'casual',
@@ -202,11 +220,21 @@ export function AppRoot({ config }: { config: ProductConfig }) {
           await persist.saveProgress(next);
         }
       }
+      if (hooks?.onPuzzleCompleted) {
+        const phaseNumber = payload.target.phaseId
+          ? (phases.find((item) => item.id === payload.target.phaseId)?.number ?? null)
+          : null;
+        try {
+          hooks.onPuzzleCompleted({ phaseNumber });
+        } catch {
+          // Gancho opcional nunca interrompe o jogo.
+        }
+      }
       await persist.clearSession();
       setSaved(null);
       setRoute({ name: 'complete', ...payload, next: resolveNextTarget(payload.target) });
     },
-    [persist, phases, progress, resolveNextTarget],
+    [hooks, persist, phases, progress, resolveNextTarget],
   );
 
   const resume = useCallback(() => {
@@ -260,6 +288,7 @@ export function AppRoot({ config }: { config: ProductConfig }) {
                 seed: Date.now() % 1_000_000,
               })
             }
+            onPrivacy={privacyAvailable && hooks?.privacy ? () => void hooks.privacy?.open() : undefined}
             onPractice={(pieceCount: PieceCount) => {
               const puzzle = config.catalog.puzzles[0];
               if (!puzzle) return;
@@ -303,9 +332,13 @@ export function AppRoot({ config }: { config: ProductConfig }) {
             stars={route.stars}
             score={route.score}
             elapsedMs={route.elapsedMs}
-            onHome={() => setRoute({ name: 'home' })}
-            onReplay={() => void startPlay(route.target)}
-            onNext={route.next ? () => void startPlay(route.next as PlayTarget) : undefined}
+            onHome={() => runAfterBreak(hooks, () => setRoute({ name: 'home' }))}
+            onReplay={() => runAfterBreak(hooks, () => void startPlay(route.target))}
+            onNext={
+              route.next
+                ? () => runAfterBreak(hooks, () => void startPlay(route.next as PlayTarget))
+                : undefined
+            }
           />
         ) : null}
       </main>
