@@ -103,6 +103,30 @@ export default defineConfig({
       },
     },
     {
+      name: 'nostalgia-realista-360',
+      testMatch: 'realista-100.spec.ts',
+      use: {
+        browserName: 'chromium',
+        ...devices['Desktop Chrome'],
+        viewport: { width: 360, height: 640 },
+        baseURL: `http://127.0.0.1:${nostalgiaPort}`,
+        hasTouch: true,
+        isMobile: true,
+      },
+    },
+    {
+      name: 'nostalgia-realista-390',
+      testMatch: 'realista-100.spec.ts',
+      use: {
+        browserName: 'chromium',
+        ...devices['Desktop Chrome'],
+        viewport: { width: 390, height: 844 },
+        baseURL: `http://127.0.0.1:${nostalgiaPort}`,
+        hasTouch: true,
+        isMobile: true,
+      },
+    },
+    {
       name: 'nostalgia-24',
       testMatch: 'puzzle-24.spec.ts',
       use: {
