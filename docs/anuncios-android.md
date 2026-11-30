@@ -45,3 +45,10 @@ O app é 100% grátis, com anúncios, e não vende nada dentro dele. A web (GitH
 1. Instalar o APK de debug no aparelho. Com os IDs de teste, os anúncios mostram o rótulo "Test Ad".
 2. Concluir 4 fases: o 1º intersticial aparece ao sair da 4ª.
 3. Para testar o formulário de consentimento da UE fora da Europa, use o modo de depuração do UMP (`debugGeography`) com o ID de teste do aparelho.
+
+## Política de privacidade
+
+- Rascunho em `apps/nostalgia-90/public/privacidade/` (pt-BR) e `public/privacy/` (inglês).
+- No Pages do projeto, ele fica em `/NOSTALGIA-PUZZLE-90-S/privacidade/`.
+- O endereço oficial recomendado é `https://asilva-01.github.io/nostalgia-puzzle/privacidade/`, no site de desenvolvedor, junto com o `app-ads.txt`.
+- Os campos `[NOME DO RESPONSÁVEL]`, `[E-MAIL DE CONTATO]` e `[DATA DE VIGÊNCIA]` precisam ser preenchidos antes de publicar.
