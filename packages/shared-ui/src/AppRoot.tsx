@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CatalogEntry } from '@puzzle-universe/content-manager';
 import {
   PersistStore,
@@ -16,21 +16,17 @@ import {
   type AppSettings,
   type PieceCount,
   type ProgressState,
-  type PhaseDefinition,
   type SavedSession,
 } from '@puzzle-universe/puzzle-engine';
 import { CompleteView } from './components/CompleteView.tsx';
 import { HomeView } from './components/HomeView.tsx';
-import { PaywallView } from './components/PaywallView.tsx';
 import { PlayView } from './components/PlayView.tsx';
 import { UpdateBanner } from './components/UpdateBanner.tsx';
-import { isPhasePremiumLocked, type PaywallController, type PaywallState } from './paywall.ts';
 import { applyUpdate, registerPwa } from './pwa.ts';
 import type { PlayTarget, ProductConfig } from './types.ts';
 
 type Route =
   | { name: 'home' }
-  | { name: 'paywall' }
   | { name: 'play'; target: PlayTarget }
   | {
       name: 'complete';
@@ -41,17 +37,6 @@ type Route =
       next: PlayTarget | null;
     };
 
-const noopSubscribe = () => () => {};
-const nullState = () => null;
-
-/** Estado do paywall opcional; null quando o produto não usa compra (Bible, web). */
-function usePaywallState(paywall: PaywallController | undefined): PaywallState | null {
-  return useSyncExternalStore(
-    paywall ? (listener) => paywall.subscribe(listener) : noopSubscribe,
-    paywall ? () => paywall.getState() : nullState,
-  );
-}
-
 export function AppRoot({ config }: { config: ProductConfig }) {
   const persist = useMemo(() => new PersistStore(config.appId), [config.appId]);
   const phases = useMemo(
@@ -59,16 +44,6 @@ export function AppRoot({ config }: { config: ProductConfig }) {
     [config.catalog.puzzles],
   );
   const [route, setRoute] = useState<Route>({ name: 'home' });
-  const paywall = config.paywall;
-  const paywallState = usePaywallState(paywall);
-  const premiumLocked = useCallback(
-    (phase: PhaseDefinition) => isPhasePremiumLocked(paywall, paywallState, phase.number),
-    [paywall, paywallState],
-  );
-  const openPhases = useMemo(
-    () => (paywall ? phases.filter((phase) => !premiumLocked(phase)) : phases),
-    [paywall, phases, premiumLocked],
-  );
   const [progress, setProgress] = useState<ProgressState>(() => emptyProgress(config.appId));
   const [settings, setSettings] = useState<AppSettings>({
     helpPreset: 'casual',
@@ -146,21 +121,14 @@ export function AppRoot({ config }: { config: ProductConfig }) {
         // Preserva a partida interrompida: não apaga; a nova vira a corrente após confirmação implícita de troca.
         // A anterior já está no IndexedDB até ser substituída — gravamos só ao iniciar de fato.
       }
-      if (target.phaseId && paywall) {
-        const phase = phases.find((item) => item.id === target.phaseId);
-        if (phase && premiumLocked(phase)) {
-          setRoute({ name: 'paywall' });
-          return;
-        }
-      }
       setRoute({ name: 'play', target });
     },
-    [paywall, phases, premiumLocked, saved],
+    [saved],
   );
 
   const onRandom = useCallback(async () => {
     const valid = new Set(config.catalog.puzzles.map((item) => item.id));
-    const pick = pickRandomChallenge(openPhases, progress, valid);
+    const pick = pickRandomChallenge(phases, progress, valid);
     if (!pick) return;
     const next = rememberRandom(progress, pick.phase.id);
     setProgress(next);
@@ -171,12 +139,12 @@ export function AppRoot({ config }: { config: ProductConfig }) {
       phaseId: pick.phase.id,
       seed: Date.now() % 1_000_000,
     });
-  }, [config.catalog.puzzles, openPhases, persist, progress, puzzleById, startPlay]);
+  }, [config.catalog.puzzles, persist, phases, progress, puzzleById, startPlay]);
 
   const onSurprise = useCallback(async () => {
     const valid = new Set(config.catalog.puzzles.map((item) => item.id));
     const pick = pickSurpriseChallenge(
-      openPhases,
+      phases,
       progress,
       valid,
       config.catalog.puzzles.map((item) => ({
@@ -195,7 +163,7 @@ export function AppRoot({ config }: { config: ProductConfig }) {
       phaseId: pick.phase.id,
       seed: Date.now() % 1_000_000,
     });
-  }, [config.catalog.puzzles, openPhases, persist, progress, puzzleById, startPlay]);
+  }, [config.catalog.puzzles, persist, phases, progress, puzzleById, startPlay]);
 
   const resolveNextTarget = useCallback(
     (target: PlayTarget): PlayTarget | null => {
@@ -292,9 +260,6 @@ export function AppRoot({ config }: { config: ProductConfig }) {
                 seed: Date.now() % 1_000_000,
               })
             }
-            premiumLocked={paywall ? premiumLocked : undefined}
-            paywallState={paywallState}
-            onOpenPaywall={paywall ? () => setRoute({ name: 'paywall' }) : undefined}
             onPractice={(pieceCount: PieceCount) => {
               const puzzle = config.catalog.puzzles[0];
               if (!puzzle) return;
@@ -305,14 +270,6 @@ export function AppRoot({ config }: { config: ProductConfig }) {
                 seed: Date.now() % 1_000_000,
               });
             }}
-          />
-        ) : null}
-        {route.name === 'paywall' && paywall && paywallState ? (
-          <PaywallView
-            config={config}
-            paywall={paywall}
-            state={paywallState}
-            onBack={() => setRoute({ name: 'home' })}
           />
         ) : null}
         {route.name === 'play' ? (

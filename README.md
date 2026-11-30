@@ -52,8 +52,6 @@ npm run android:bundle:debug -w @puzzle-universe/nostalgia-90  # AAB de debug
 
 Saída: `apps/nostalgia-90/android/app/build/outputs/apk/debug/app-debug.apk` (e `bundle/debug/app-debug.aab`). Só assinatura de debug; nenhum keystore de produção entra no repositório.
 
-Compra única no Android (fases 11+ do Nostalgia, produto `unlock_full`): ver [docs/compra-unica-android.md](docs/compra-unica-android.md). Na web nada é bloqueado.
-
 ## Documentação
 
 - [Arquitetura](docs/arquitetura.md)
