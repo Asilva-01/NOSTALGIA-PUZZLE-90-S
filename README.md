@@ -18,6 +18,7 @@ npm install
 npm run assets:rasterize   # ícones PWA a partir dos SVG
 npm run assets:optimize    # lote 1 JPG → WebP + hashes (precisa de LOTE1_SRC; preserva lotes seguintes)
 npm run assets:optimize:lote2  # lote 2 JPG → WebP + hashes (precisa de LOTE2_SRC; não toca no lote 1)
+npm run assets:optimize:lote3  # lote 3 realista (só Nostalgia, LOTE3_SRC): fases 51–96 com 64/100 peças
 npm run dev:nostalgia      # http://127.0.0.1:5173
 npm run dev:bible          # http://127.0.0.1:5174
 npm run lint

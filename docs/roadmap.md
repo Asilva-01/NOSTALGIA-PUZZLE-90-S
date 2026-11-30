@@ -8,7 +8,7 @@ Fechado neste PR: grupos de peças que se unem ao encostar (não só no slot fin
 
 ## 3. Protótipo 12 / 24 / 48
 
-12 e 24 testados (inclusive e2e de montagem). 48 jogável no celular com zoom/pan, bandeja que pode exigir pan, peças com tamanho mínimo tátil e e2e de abertura + conclusão via motor. Falta telemetria local de tempo médio e renderer/testes de 72–200 peças.
+12 e 24 testados (inclusive e2e de montagem). 48 jogável no celular com zoom/pan, bandeja que pode exigir pan, peças com tamanho mínimo tátil e e2e de abertura + conclusão via motor. Falta telemetria local de tempo médio e renderer/testes de 72–200 peças. No Nostalgia, a campanha própria (opt-in em `ProductConfig.campaign`) já usa 64 e 100 peças (fases 51–96, lote realista), com 81 em telas de menor lado < 380 px; o Bible segue a tabela padrão.
 
 ## 4. Progressão + ajuda
 
@@ -24,7 +24,7 @@ Identidades iniciais distintas. Falta onboarding, loja de temas visuais originai
 
 ## 8. Catálogo e 200 desafios
 
-Validador pronto; `--min 25` no CI, aviso abaixo de 200. Lote 2 (fases 11–25) entrou. Produzir o restante rumo a 200, thumbnails preguiçosos, nunca pré-carregar 200 WebP grandes no service worker.
+Validador pronto; `--min 25` no CI, aviso abaixo de 200. Lote 2 (fases 11–25) entrou. Nostalgia: lote 3 realista (23 artes, fases 51–96) entrou; catálogo do Nostalgia com 48. Produzir o restante rumo a 200, thumbnails preguiçosos, nunca pré-carregar 200 WebP grandes no service worker.
 
 ## 9. Persistência / PWA / testes
 

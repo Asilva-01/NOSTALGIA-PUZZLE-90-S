@@ -88,6 +88,38 @@ Arquivo WebP: `assets/bible/images/<id>.webp` (+ `-800` e `-thumb`).
 | 24 | `ovelha-perdida` | A ovelha perdida | `images/ovelha-perdida.webp` | Parábolas | Lucas 15:1–7 |
 | 25 | `tumulo-vazio` | Túmulo vazio | `images/tumulo-vazio.webp` | Crucificação e ressurreição | João 20:1–18 |
 
+## Nostalgia Puzzle 90's — lote 3 realista (fases 51–73 com 64 peças, 74–96 com 100)
+
+Só no Nostalgia (o Bible não muda). Origem: arte original gerada por IA para o Puzzle Universe, estilo fotográfico retrô (JPG 1152×864). Tipo `original`, licença CC BY 4.0 (mesma convenção dos lotes 1 e 2), data 2026-11-29, coleção "Retrô realista". Títulos vêm do `LISTA.txt` do lote; as descrições foram escritas a partir das imagens (o lote não trazia descrição). A pasta `_rejected` do lote foi ignorada.
+
+| Fases | Id | Título |
+| --- | --- | --- |
+| 51 / 74 | `realista-varzea` | Várzea anos 90 |
+| 52 / 75 | `realista-quarto-videogame` | Quarto com videogame |
+| 53 / 76 | `realista-esquina-padaria` | Esquina com padaria e fliperama |
+| 54 / 77 | `realista-vestiario` | Vestiário retrô |
+| 55 / 78 | `realista-arquibancada` | Arquibancada de estádio lotado |
+| 56 / 79 | `realista-pelada-rua` | Pelada na rua |
+| 57 / 80 | `realista-album-figurinhas` | Álbum de figurinhas genérico |
+| 58 / 81 | `realista-fliperama` | Fliperama por dentro |
+| 59 / 82 | `realista-locadora` | Locadora de vídeo |
+| 60 / 83 | `realista-festa-junina` | Festa junina de rua |
+| 61 / 84 | `realista-sala-tv` | Sala com TV de tubo e família |
+| 62 / 85 | `realista-cozinha-vo` | Cozinha de vó |
+| 63 / 86 | `realista-praia` | Praia lotada anos 90 |
+| 64 / 87 | `realista-feira-livre` | Feira livre |
+| 65 / 88 | `realista-quintal-pipa` | Quintal com pipa e bolinha de gude |
+| 66 / 89 | `realista-sala-aula` | Escola / sala de aula anos 80 |
+| 67 / 90 | `realista-parque-noite` | Parque de diversões à noite |
+| 68 / 91 | `realista-ponto-onibus` | Ponto de ônibus |
+| 69 / 92 | `realista-pipoca-algodao` | Carrinho de pipoca e algodão-doce |
+| 70 / 93 | `realista-lanchonete` | Lanchonete com balcão |
+| 71 / 94 | `realista-mercadinho` | Mercadinho de bairro |
+| 72 / 95 | `realista-toca-discos` | Quarto com toca-discos e vinis |
+| 73 / 96 | `realista-cinema-bairro` | Cinema de bairro |
+
+WebP: grande 1152×864 (q84, sem redimensionar), média 800 px e miniatura 320 px (q82). 9,94 MB de JPG viraram 6,33 MB nas três variantes (grande 3,89 MB, média 2,03 MB, miniatura 0,40 MB). Em celulares com menor lado abaixo de 380 px, as fases de 100 peças são montadas com 81 (9×9); veja `apps/nostalgia-90/src/campaign.ts`.
+
 ## Notas de revisão (lote 2)
 
 O que foi refeito antes de commitar (não entram as versões descartadas):
@@ -117,6 +149,7 @@ Aceitas na primeira geração: orelhão, pipas, shopping, clube, feira, cinema, 
 ```bash
 LOTE1_SRC=/caminho/arte-lote1 npm run assets:optimize
 LOTE2_SRC=/caminho/arte-lote2 npm run assets:optimize:lote2
+LOTE3_SRC=/caminho/nostalgia-lote-realista npm run assets:optimize:lote3  # só Nostalgia, anexa depois das 25
 ```
 
 O lote 1 **não** apaga as entradas posteriores. O lote 2 **recusa** substituir um id do lote 1. Não copie os JPG originais para o git.
