@@ -52,6 +52,8 @@ npm run android:bundle:debug -w @puzzle-universe/nostalgia-90  # AAB de debug
 
 Saída: `apps/nostalgia-90/android/app/build/outputs/apk/debug/app-debug.apk` (e `bundle/debug/app-debug.aab`). Só assinatura de debug; nenhum keystore de produção entra no repositório.
 
+Anúncios (AdMob) só no Android do Nostalgia, com IDs de teste por padrão: ver [docs/anuncios-android.md](docs/anuncios-android.md). Na web e no Bible não há anúncios.
+
 ## Documentação
 
 - [Arquitetura](docs/arquitetura.md)
