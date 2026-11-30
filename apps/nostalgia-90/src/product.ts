@@ -2,6 +2,7 @@ import type { Catalog } from '@puzzle-universe/content-manager';
 import type { ProductConfig } from '@puzzle-universe/shared-ui';
 import catalogJson from '../../../assets/nostalgia/catalog.json';
 import { createNostalgiaAds } from './ads/index.ts';
+import { nostalgiaCampaign } from './campaign.ts';
 
 const catalog = catalogJson as Catalog;
 
@@ -26,4 +27,5 @@ export const product: ProductConfig = {
   assetUrl: (relativePath) => urls[relativePath] ?? relativePath,
   // Anúncios só no Android nativo; na web fica undefined (sem anúncio).
   hooks: createNostalgiaAds(),
+  campaign: nostalgiaCampaign,
 };
