@@ -2,7 +2,7 @@
  * Ganchos opcionais do produto (ex.: anúncios do Nostalgia no Android).
  * Sem `hooks` no ProductConfig (Bible Puzzle, web) o app se comporta como antes.
  */
-export type AppRouteName = 'home' | 'play' | 'complete';
+export type AppRouteName = 'home' | 'play' | 'complete' | 'failed';
 
 export type PrivacyEntry = {
   /** true quando o formulário de privacidade precisa estar acessível (UMP). */
