@@ -5,13 +5,15 @@ def releaseAds = releaseAdsFile.exists() ? new groovy.json.JsonSlurper().parse(r
 def googleTestAppId = 'ca-app-pub-3940256099942544~3347511713'
 def releaseAppId = (project.findProperty('ADMOB_APP_ID') ?: System.getenv('ADMOB_APP_ID') ?: releaseAds.appId ?: googleTestAppId)
 
-def keystoreFile = project.findProperty('ANDROID_KEYSTORE_FILE') ?: System.getenv('ANDROID_KEYSTORE_FILE')
-def keystorePassword = project.findProperty('ANDROID_KEYSTORE_PASSWORD') ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
-def keyAlias = project.findProperty('ANDROID_KEY_ALIAS') ?: System.getenv('ANDROID_KEY_ALIAS')
-def keyPassword = project.findProperty('ANDROID_KEY_PASSWORD') ?: System.getenv('ANDROID_KEY_PASSWORD')
-def hasReleaseKeystore = keystoreFile && keystorePassword && keyAlias && keyPassword && file(keystoreFile).exists()
+// Nomes release* evitam colisão com as propriedades do signingConfig
+// (keyAlias keyAlias vira String.call no Groovy e quebra o build no Windows).
+def releaseKeystoreFile = project.findProperty('ANDROID_KEYSTORE_FILE') ?: System.getenv('ANDROID_KEYSTORE_FILE')
+def releaseKeystorePassword = project.findProperty('ANDROID_KEYSTORE_PASSWORD') ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = project.findProperty('ANDROID_KEY_ALIAS') ?: System.getenv('ANDROID_KEY_ALIAS')
+def releaseKeyPassword = project.findProperty('ANDROID_KEY_PASSWORD') ?: System.getenv('ANDROID_KEY_PASSWORD')
+def hasReleaseKeystore = releaseKeystoreFile && releaseKeystorePassword && releaseKeyAlias && releaseKeyPassword && file(releaseKeystoreFile).exists()
 
-if (keystoreFile && !hasReleaseKeystore) {
+if (releaseKeystoreFile && !hasReleaseKeystore) {
     logger.warn("Keystore de release incompleta ou arquivo ausente (ANDROID_KEYSTORE_FILE). Assinando o release com a keystore de DEBUG. NÃO ENVIAR À PLAY.")
 } else if (!hasReleaseKeystore) {
     logger.warn("Sem ANDROID_KEYSTORE_FILE. O build de release será assinado com a keystore de DEBUG. NÃO ENVIAR À PLAY.")
@@ -38,10 +40,10 @@ android {
     signingConfigs {
         if (hasReleaseKeystore) {
             release {
-                storeFile file(keystoreFile)
-                storePassword keystorePassword
-                keyAlias keyAlias
-                keyPassword keyPassword
+                storeFile = file(releaseKeystoreFile)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
