@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "android:sync": "vite build && cap sync android",
     "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
-    "android:bundle:debug": "npm run android:sync && cd android && ./gradlew bundleDebug"
+    "android:bundle:debug": "npm run android:sync && cd android && ./gradlew bundleDebug",
+    "android:bundle:release": "node scripts/android-release.mjs bundleRelease",
+    "android:assemble:release": "node scripts/android-release.mjs assembleRelease",
+    "android:release": "node scripts/android-release.mjs bundleRelease assembleRelease"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",

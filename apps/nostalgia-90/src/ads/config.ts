@@ -1,8 +1,10 @@
 /**
  * Anúncios do Nostalgia no Android (AdMob). Ajuste as regras aqui.
  *
- * IDs reais NÃO ficam no repositório: entram no build por variáveis de ambiente
- * do Vite (VITE_ADMOB_*). Sem elas, o app usa os IDs de TESTE oficiais do Google.
+ * Debug: IDs de TESTE oficiais do Google (padrão, sem variáveis).
+ * Release: `npm run android:release` injeta os IDs de admob-release.json
+ * via VITE_ADMOB_INTERSTITIAL_ID. Ainda dá para sobrescrever por ambiente.
+ * O App ID nativo segue a mesma regra no Gradle (teste no debug, real no release).
  */
 export type FrequencyRules = {
   /** Nenhum intersticial enquanto o jogador não passar destas partidas concluídas. */

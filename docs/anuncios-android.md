@@ -25,14 +25,19 @@ O app é 100% grátis, com anúncios, e não vende nada dentro dele. A web (GitH
 
 ## IDs
 
-- Padrão: IDs de **teste** oficiais do Google.
+- **Debug** (`android:debug` / `android:bundle:debug`): IDs de **teste** oficiais do Google, sempre.
   - App ID: `ca-app-pub-3940256099942544~3347511713`
   - Intersticial: `/1033173712`
-  - Banner adaptativo: `/9214589741`
-- Release:
-  - App ID por `ADMOB_APP_ID` (variável de ambiente ou `-PADMOB_APP_ID=` no Gradle).
-  - Blocos de anúncio por `VITE_ADMOB_INTERSTITIAL_ID` e `VITE_ADMOB_BANNER_ID` no `vite build` (veja `.env.example`).
-  - Nada disso entra no repositório.
+  - Banner adaptativo: `/9214589741` (o banner continua desligado)
+  - O Gradle ignora `ADMOB_APP_ID` no debug, para não misturar com o anúncio real.
+- **Release** (`android:release` / `android:bundle:release`): IDs reais em `apps/nostalgia-90/admob-release.json`.
+  - App ID: `ca-app-pub-9046449487104209~5750859315`
+  - Intersticial: `ca-app-pub-9046449487104209/5722280013`
+  - O script de release preenche `VITE_ADMOB_INTERSTITIAL_ID` e `ADMOB_APP_ID`. Ainda dá para sobrescrever por ambiente (veja `.env.example`).
+- `app-ads.txt` (raiz do site `asilva-01.github.io`):
+  `google.com, pub-9046449487104209, DIRECT, f08c47fec0942fa0`
+
+Assinatura de produção: ver [keystore-android.md](keystore-android.md). Sem a keystore, o release sai assinado com a keystore de **debug** e **não deve ir à Play**.
 
 ## Permissões que o SDK adiciona ao manifest
 

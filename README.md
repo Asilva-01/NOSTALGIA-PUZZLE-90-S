@@ -47,13 +47,17 @@ Requisitos para o Android: Node 22+ (exigido pelo Capacitor 8 CLI), JDK 21 e And
 
 ```bash
 npm run android:sync -w @puzzle-universe/nostalgia-90          # build web + cap sync
-npm run android:debug -w @puzzle-universe/nostalgia-90         # APK de debug
-npm run android:bundle:debug -w @puzzle-universe/nostalgia-90  # AAB de debug
+npm run android:debug -w @puzzle-universe/nostalgia-90         # APK de debug (IDs de teste)
+npm run android:bundle:debug -w @puzzle-universe/nostalgia-90  # AAB de debug (IDs de teste)
+npm run android:bundle:release -w @puzzle-universe/nostalgia-90  # AAB de release (IDs reais)
+npm run android:release -w @puzzle-universe/nostalgia-90       # AAB + APK de release
 ```
 
-Saída: `apps/nostalgia-90/android/app/build/outputs/apk/debug/app-debug.apk` (e `bundle/debug/app-debug.aab`). Só assinatura de debug; nenhum keystore de produção entra no repositório.
+Debug: `apps/nostalgia-90/android/app/build/outputs/apk/debug/app-debug.apk` (e `bundle/debug/app-debug.aab`), com IDs de teste do AdMob.
 
-Anúncios (AdMob) só no Android do Nostalgia, com IDs de teste por padrão: ver [docs/anuncios-android.md](docs/anuncios-android.md). Na web e no Bible não há anúncios.
+Release: `.../outputs/bundle/release/app-release.aab` (e `apk/release/`). IDs reais vêm de `apps/nostalgia-90/admob-release.json`. A assinatura de produção lê a keystore por variáveis de ambiente (`ANDROID_KEYSTORE_FILE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Sem elas, o pacote sai assinado com a keystore de debug e **não deve ir à Play**. Nenhum keystore entra no repositório. Passo a passo no Windows: [docs/keystore-android.md](docs/keystore-android.md).
+
+Anúncios (AdMob) só no Android do Nostalgia: teste no debug, IDs reais no release. Ver [docs/anuncios-android.md](docs/anuncios-android.md). Na web e no Bible não há anúncios.
 
 ## Documentação
 
@@ -62,4 +66,6 @@ Anúncios (AdMob) só no Android do Nostalgia, com IDs de teste por padrão: ver
 - [Créditos de arte](docs/creditos-arte.md)
 - [Direitos autorais](docs/direitos-autorais.md)
 - [Roadmap (etapas 2–10)](docs/roadmap.md)
+- [Anúncios no Android (AdMob)](docs/anuncios-android.md)
+- [Keystore de release no Windows](docs/keystore-android.md)
 - [Como o Bible Puzzle sai deste monorepo](docs/publicacao-bible-puzzle.md)
