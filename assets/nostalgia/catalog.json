@@ -1336,6 +1336,342 @@
         "height": 864,
         "hash": "5c62deda99b9a88ec2853c4e6bab321377723239dd682758207c0fd3f4eca0b0"
       }
+    },
+    {
+      "id": "arcade-templo-cerejeiras",
+      "name": "Templo com cerejeiras",
+      "collection": "Fliperama pelo mundo",
+      "description": "Pagode vermelho no alto da escadaria, portal torii, lanternas de pedra e pétalas rosa caindo com uma montanha nevada ao fundo no pôr do sol.",
+      "recommendedLevel": 97,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 97
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-templo-cerejeiras.webp",
+        "srcMedium": "images/arcade-templo-cerejeiras-800.webp",
+        "thumbnail": "images/arcade-templo-cerejeiras-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "d401ed8209c56943aa36b5c29c37eaeb964df1b8e17d3bf0da53b1641860f3b4"
+      }
+    },
+    {
+      "id": "arcade-mercado-noturno",
+      "name": "Mercado noturno de lanternas",
+      "collection": "Fliperama pelo mundo",
+      "description": "Rua de pedra molhada sob fios de lanternas vermelhas e douradas, barracas com panelas fumegando, cestos de bolinhos e um dragão dourado no telhado.",
+      "recommendedLevel": 98,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 98
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-mercado-noturno.webp",
+        "srcMedium": "images/arcade-mercado-noturno-800.webp",
+        "thumbnail": "images/arcade-mercado-noturno-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "4662fe3b463bcc03df8554f3560235b6169881fd2493f6834c79efed4085cbbb"
+      }
+    },
+    {
+      "id": "arcade-porto-entardecer",
+      "name": "Porto ao entardecer",
+      "collection": "Fliperama pelo mundo",
+      "description": "Cais de madeira com caixotes, barris e cordas, barcos de pesca e um veleiro na água laranja, guindaste ao fundo e gaivotas sob um sol gigante.",
+      "recommendedLevel": 99,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 99
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-porto-entardecer.webp",
+        "srcMedium": "images/arcade-porto-entardecer-800.webp",
+        "thumbnail": "images/arcade-porto-entardecer-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "03ea3b9dbf301c2d521623b0dc176e470e3998648aa7b79288be8dc362d0852b"
+      }
+    },
+    {
+      "id": "arcade-cassinos-neon",
+      "name": "Avenida de neon no deserto",
+      "collection": "Fliperama pelo mundo",
+      "description": "Cassinos inventados com neon rosa, ciano e amarelo em formas de estrela, dado e cartas, palmeiras na avenida e montanhas sob um céu estrelado. Sem nome de lugar nem marca.",
+      "recommendedLevel": 100,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 100
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-cassinos-neon.webp",
+        "srcMedium": "images/arcade-cassinos-neon-800.webp",
+        "thumbnail": "images/arcade-cassinos-neon-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "feaab76cbfe0fd354e0d9e8f9e6012b119091a7dab2b263c8b2f62d13aabcc27"
+      }
+    },
+    {
+      "id": "arcade-vila-india",
+      "name": "Vila com elefante enfeitado",
+      "collection": "Fliperama pelo mundo",
+      "description": "Praça de vila ao fim da tarde: elefante com manta colorida e pinturas, templinho branco com guirlandas de flores, casas de barro, potes e uma figueira gigante.",
+      "recommendedLevel": 101,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 101
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-vila-india.webp",
+        "srcMedium": "images/arcade-vila-india-800.webp",
+        "thumbnail": "images/arcade-vila-india-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "68ddc7803ab5d7a1439a12a384ebac5e720e267f9ba53140cdd273fc790fe8db"
+      }
+    },
+    {
+      "id": "arcade-praia-cachoeira",
+      "name": "Praia tropical com cachoeira",
+      "collection": "Fliperama pelo mundo",
+      "description": "Enseada de água turquesa com uma cachoeira despencando do penhasco, canoa colorida na areia branca, coqueiros, hibiscos e céu azul cheio de nuvens.",
+      "recommendedLevel": 102,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 102
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-praia-cachoeira.webp",
+        "srcMedium": "images/arcade-praia-cachoeira-800.webp",
+        "thumbnail": "images/arcade-praia-cachoeira-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "a692ab3e6268355233971facb588e3330912257356011b768461e92addf303eb"
+      }
+    },
+    {
+      "id": "arcade-palacio-dourado",
+      "name": "Palácio dourado",
+      "collection": "Fliperama pelo mundo",
+      "description": "Pátio real com torres douradas em camadas, telhados vermelhos, mosaicos azuis, leões dourados de guarda e lagoa de flores de lótus cor-de-rosa.",
+      "recommendedLevel": 103,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 103
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-palacio-dourado.webp",
+        "srcMedium": "images/arcade-palacio-dourado-800.webp",
+        "thumbnail": "images/arcade-palacio-dourado-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "061dcb0ed9d6d52309a00b40bb7853dc31bcd6dd997fa96808992e96b87d590b"
+      }
+    },
+    {
+      "id": "arcade-vila-neve",
+      "name": "Vila na neve",
+      "collection": "Fliperama pelo mundo",
+      "description": "Chalés de madeira com janelas acesas, pinheiros cobertos de neve, lago congelado, boneco de neve e aurora boreal sobre montanhas pontiagudas.",
+      "recommendedLevel": 104,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 104
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-vila-neve.webp",
+        "srcMedium": "images/arcade-vila-neve-800.webp",
+        "thumbnail": "images/arcade-vila-neve-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "8ed1e38d592df49d916b134e600cd2f34eabf24917165c9ba356670f90f448e2"
+      }
+    },
+    {
+      "id": "arcade-hangar",
+      "name": "Hangar ao pôr do sol",
+      "collection": "Fliperama pelo mundo",
+      "description": "Hangar enorme aberto para a pista, com dois aviões de hélice e um jato sem marca, carrinho de ferramentas, pneus, barris e o céu laranja e magenta lá fora.",
+      "recommendedLevel": 105,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 105
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-hangar.webp",
+        "srcMedium": "images/arcade-hangar-800.webp",
+        "thumbnail": "images/arcade-hangar-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "53ecf15166572e66ee473648dcde7f905a5ae66a59ad85e9c57b2aa57bf1ad5d"
+      }
+    },
+    {
+      "id": "arcade-ruinas",
+      "name": "Ruínas à beira-mar",
+      "collection": "Fliperama pelo mundo",
+      "description": "Colunas de mármore quebradas, degraus de um anfiteatro, oliveiras e buganvílias roxas num penhasco sobre o mar azul com veleiros brancos.",
+      "recommendedLevel": 106,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 106
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-ruinas.webp",
+        "srcMedium": "images/arcade-ruinas-800.webp",
+        "thumbnail": "images/arcade-ruinas-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "7b644da2683f36a4f0f5fe1c83c7e98d04a4755a77f767f11e519c73b3ec3645"
+      }
+    },
+    {
+      "id": "arcade-feira-brasileira",
+      "name": "Feira de rua brasileira",
+      "collection": "Fliperama pelo mundo",
+      "description": "Barracas de lona listrada com caixotes de manga, mamão, banana, abacaxi e melancia, bandeirinhas coloridas e casarões antigos de fachada colorida.",
+      "recommendedLevel": 107,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 107
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-feira-brasileira.webp",
+        "srcMedium": "images/arcade-feira-brasileira-800.webp",
+        "thumbnail": "images/arcade-feira-brasileira-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "4a3d8feded5ae17f197c57bce5822f4abde4bfeb16685ae8f1286031022ba0e3"
+      }
+    },
+    {
+      "id": "arcade-terraco-metropole",
+      "name": "Terraço da metrópole",
+      "collection": "Fliperama pelo mundo",
+      "description": "Terraço à noite com varal de luzes, caixas-d’água, espreguiçadeiras e um pergolado de neon diante de arranha-céus iluminados, ponte e lua cheia.",
+      "recommendedLevel": 108,
+      "difficulty": "expert",
+      "defaultPieceCount": 64,
+      "unlock": {
+        "type": "phase",
+        "phase": 108
+      },
+      "license": {
+        "author": "Puzzle Universe",
+        "license": "CC BY 4.0",
+        "source": "Arte original gerada por IA para o Puzzle Universe",
+        "date": "2026-12-07",
+        "type": "original"
+      },
+      "image": {
+        "src": "images/arcade-terraco-metropole.webp",
+        "srcMedium": "images/arcade-terraco-metropole-800.webp",
+        "thumbnail": "images/arcade-terraco-metropole-thumb.webp",
+        "width": 1152,
+        "height": 864,
+        "hash": "adeb1b38f68bca9237ac62835f5214ad818474348b84a59b3bdaa4f818c1dfcf"
+      }
     }
   ]
 }

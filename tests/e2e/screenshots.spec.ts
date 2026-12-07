@@ -22,8 +22,8 @@ test('captura home, início, meio e conclusão', async ({ page }, testInfo) => {
 
   await page.goto('/');
   await page.getByRole('heading').first().waitFor();
-  // Nostalgia: 25 artes + 23 do lote realista; Bible: 25.
-  await expect(page.locator('.level-card img')).toHaveCount(app === 'nostalgia' ? 48 : 25);
+  // Nostalgia: 25 artes + 23 do lote realista + 12 do Fliperama pelo mundo; Bible: 25.
+  await expect(page.locator('.level-card img')).toHaveCount(app === 'nostalgia' ? 60 : 25);
   await expect(page.getByRole('button', { name: /Surpreenda-me/ })).toBeEnabled();
   await page.screenshot({
     path: `${dir}/${app}-home-${size}.png`,

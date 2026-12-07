@@ -24,6 +24,7 @@
     "assets:optimize": "tsx scripts/optimize-lote.ts",
     "assets:optimize:lote2": "tsx scripts/optimize-lote2.ts",
     "assets:optimize:lote3": "tsx scripts/optimize-lote3-realista.ts",
+    "assets:optimize:lote4": "tsx scripts/optimize-lote4-fliperama.ts",
     "preview:nostalgia": "npm run preview -w @puzzle-universe/nostalgia-90",
     "preview:bible": "npm run preview -w @puzzle-universe/bible-puzzle"
   },

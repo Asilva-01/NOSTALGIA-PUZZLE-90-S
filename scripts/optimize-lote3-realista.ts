@@ -38,7 +38,8 @@ function write(path: string, buffer: Buffer): void {
 const catalogPath = resolve(root, 'assets/nostalgia/catalog.json');
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as { puzzles: Array<{ id: string }> };
 const lote3Ids = new Set(LOTE3_ENTRIES.map((entry) => entry.id));
-const kept = catalog.puzzles.filter((puzzle) => !lote3Ids.has(puzzle.id));
+const later = catalog.puzzles.filter((puzzle) => puzzle.id.startsWith('arcade-')); // lote 4, preservado
+const kept = catalog.puzzles.filter((puzzle) => !lote3Ids.has(puzzle.id) && !puzzle.id.startsWith('arcade-'));
 if (kept.length !== 25) throw new Error(`Esperava 25 entradas anteriores, achei ${kept.length}`);
 
 let sourceBytes = 0;
@@ -85,6 +86,6 @@ for (const [index, entry] of LOTE3_ENTRIES.entries()) {
   const kb = (n: number) => `${(n / 1024).toFixed(1)} KB`;
   console.log(`${entry.id} q=${quality} ${meta.width}x${meta.height} large=${kb(large.length)} medium=${kb(medium.length)} thumb=${kb(thumb.length)}`);
 }
-catalog.puzzles = [...kept, ...incoming];
+catalog.puzzles = [...kept, ...incoming, ...later];
 writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
 console.log(`origem JPG: ${(sourceBytes / 1024 / 1024).toFixed(2)} MB → WebP (3 variantes): ${(outBytes / 1024 / 1024).toFixed(2)} MB`);
