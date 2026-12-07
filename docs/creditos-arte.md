@@ -120,6 +120,29 @@ Só no Nostalgia (o Bible não muda). Origem: arte original gerada por IA para o
 
 WebP: grande 1152×864 (q84, sem redimensionar), média 800 px e miniatura 320 px (q82). 9,94 MB de JPG viraram 6,33 MB nas três variantes (grande 3,89 MB, média 2,03 MB, miniatura 0,40 MB). Em celulares com menor lado abaixo de 380 px, as fases de 100 peças são montadas com 81 (9×9); veja `apps/nostalgia-90/src/campaign.ts`.
 
+## Nostalgia Puzzle 90's — lote 4, Fliperama pelo mundo (fases 97–108 com 64 peças, 109–120 com 100)
+
+Só no Nostalgia (o Bible não muda). Origem: arte original gerada por IA para o Puzzle Universe, em pixel art 16-bit no clima de cenário de fliperama dos anos 90 (JPG 1152×864). Tipo `original`, licença CC BY 4.0, data 2026-12-07, coleção "Fliperama pelo mundo".
+
+**Regra de direitos:** são cenários de viagem genéricos, sem personagem, sem texto, sem HUD, sem logotipo, sem marca real e sem copiar composição ou elementos de nenhum jogo ou franquia (nenhuma imagem de jogo de terceiros foi usada como referência). Compatível com a promessa da loja de "sem franquia nem personagem de terceiros". O cenário de neon no deserto não usa nome de cidade nem letreiro; só formas abstratas (estrela, dado, cartas).
+
+| Fases | Id | Título |
+| --- | --- | --- |
+| 97 / 109 | `arcade-templo-cerejeiras` | Templo com cerejeiras |
+| 98 / 110 | `arcade-mercado-noturno` | Mercado noturno de lanternas |
+| 99 / 111 | `arcade-porto-entardecer` | Porto ao entardecer |
+| 100 / 112 | `arcade-cassinos-neon` | Avenida de neon no deserto |
+| 101 / 113 | `arcade-vila-india` | Vila com elefante enfeitado |
+| 102 / 114 | `arcade-praia-cachoeira` | Praia tropical com cachoeira |
+| 103 / 115 | `arcade-palacio-dourado` | Palácio dourado |
+| 104 / 116 | `arcade-vila-neve` | Vila na neve |
+| 105 / 117 | `arcade-hangar` | Hangar ao pôr do sol |
+| 106 / 118 | `arcade-ruinas` | Ruínas à beira-mar |
+| 107 / 119 | `arcade-feira-brasileira` | Feira de rua brasileira |
+| 108 / 120 | `arcade-terraco-metropole` | Terraço da metrópole |
+
+WebP: grande 1152×864 (q84), média 800 px e miniatura 320 px (q82); 6,48 MB de JPG viraram 4,65 MB nas três variantes. Comando: `LOTE4_SRC=/caminho/das/imagens npm run assets:optimize:lote4` (só anexa; preserva os lotes 1–3).
+
 ## Notas de revisão (lote 2)
 
 O que foi refeito antes de commitar (não entram as versões descartadas):
@@ -150,6 +173,7 @@ Aceitas na primeira geração: orelhão, pipas, shopping, clube, feira, cinema, 
 LOTE1_SRC=/caminho/arte-lote1 npm run assets:optimize
 LOTE2_SRC=/caminho/arte-lote2 npm run assets:optimize:lote2
 LOTE3_SRC=/caminho/nostalgia-lote-realista npm run assets:optimize:lote3  # só Nostalgia, anexa depois das 25
+LOTE4_SRC=/caminho/nostalgia-pacote-fliperama/src npm run assets:optimize:lote4  # só Nostalgia, anexa depois das 48
 ```
 
 O lote 1 **não** apaga as entradas posteriores. O lote 2 **recusa** substituir um id do lote 1. Não copie os JPG originais para o git.

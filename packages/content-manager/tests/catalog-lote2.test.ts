@@ -65,8 +65,8 @@ describe('catálogo lote 2', () => {
       });
       expect(result.ok, result.issues.map((issue) => issue.message).join('\n')).toBe(true);
       expect(result.catalog).not.toBeNull();
-      // Nostalgia ganhou o lote 3 realista (23 artes) depois do lote 2.
-      expect(result.validIds).toHaveLength(result.catalog?.appId === 'nostalgia-90' ? 48 : 25);
+      // Nostalgia ganhou o lote 3 realista (23 artes) e o lote 4 Fliperama pelo mundo (12) depois do lote 2.
+      expect(result.validIds).toHaveLength(result.catalog?.appId === 'nostalgia-90' ? 60 : 25);
       expect(result.issues.some((issue) => issue.code === 'min.warn')).toBe(true);
       expect(result.issues.some((issue) => issue.level === 'error')).toBe(false);
 
@@ -126,8 +126,8 @@ describe('catálogo lote 2', () => {
       }
     }
 
-    expect(total).toBe(73);
-    expect(ids.size).toBe(73);
+    expect(total).toBe(85);
+    expect(ids.size).toBe(85);
     for (const id of LOTE2_IDS) {
       expect(ids.has(id), id).toBe(true);
     }

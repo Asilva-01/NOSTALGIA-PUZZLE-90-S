@@ -19,12 +19,12 @@ describe('catálogo lote 3 (realista retrô, só Nostalgia)', () => {
     });
     expect(result.issues.filter((issue) => issue.level === 'error')).toEqual([]);
     const puzzles = result.catalog?.puzzles ?? [];
-    expect(puzzles).toHaveLength(48);
-    const realista = puzzles.slice(25);
+    expect(puzzles).toHaveLength(60);
+    const realista = puzzles.slice(25, 48);
     expect(realista.every((puzzle) => puzzle.id.startsWith('realista-'))).toBe(true);
     expect(puzzles.slice(0, 25).some((puzzle) => puzzle.id.startsWith('realista-'))).toBe(false);
     const hashes = new Set(puzzles.map((puzzle) => puzzle.image.hash));
-    expect(hashes.size).toBe(48);
+    expect(hashes.size).toBe(60);
     realista.forEach((puzzle, index) => {
       expect(puzzle.collection).toBe('Retrô realista');
       expect(puzzle.defaultPieceCount).toBe(64);

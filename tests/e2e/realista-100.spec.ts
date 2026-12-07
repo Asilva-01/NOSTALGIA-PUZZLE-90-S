@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Libera as fases 1–96 no IndexedDB do app (mesmo formato do PersistStore). */
+/** Libera as fases 1–120 no IndexedDB do app (mesmo formato do PersistStore). */
 async function unlockAllPhases(page: Page): Promise<void> {
   await page.goto('/');
   await page.getByRole('heading', { name: 'Campanha' }).waitFor();
@@ -15,7 +15,7 @@ async function unlockAllPhases(page: Page): Promise<void> {
             version: 1,
             appId: 'nostalgia-90',
             completedPhaseIds: [],
-            unlockedPhaseIds: Array.from({ length: 96 }, (_, index) => `phase-${index + 1}`),
+            unlockedPhaseIds: Array.from({ length: 120 }, (_, index) => `phase-${index + 1}`),
             stars: {},
             bestScores: {},
             lastRandomId: null,
